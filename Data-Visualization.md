@@ -1,5 +1,14 @@
 # CS 498 Data Visualization Final
-
+## Interface Design
+- Task Analysis
+  1. Study the way a person complete a task
+  2. decompose task into individual user steps - action
+  3. basic action may share among multiple tasks
+- Dialog Design
+  1. Determine how user and computer communicate
+  2. choose display elements
+  3. choose user interface widgets
+  4. connect actions to widgets
 ## Narrative Visualization
 - Elements of the Visual Narrative
   - Structure: Help navigate scene
