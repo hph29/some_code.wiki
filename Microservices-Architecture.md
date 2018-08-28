@@ -1,0 +1,6 @@
+1. Microservice is idea for i) big system, ii) goal orientated, iii) replaceability 
+2. A **Service Oriented Architecture** is a software architecture pattern, which application components provide services to other components via a communications protocol over a network. 
+![](https://4.bp.blogspot.com/-fT9lXcGTlOA/V0pHgkgAqNI/AAAAAAAAAzM/HuI3h70S16Ip1Mls7ffe60iblq5A1UylwCLcB/s1600/Screen%2BShot%2B2016-05-29%2Bat%2B11.33.12%2BAM.png)
+3. **Enterprise Service Bus (ESB)** is a style of the integration architecture that allows communication via a common communication bus that consists of a variety of point-to-point connections between providers and consumers . In addition to above, the data storage is shared within all services in SOA.
+4. **Microservices** is a software architecture pattern in which complex applications are composed of small, independent processes communicating with each other using language-agnostic APIs.   
+![](https://2.bp.blogspot.com/-E2JEQbSb1lA/V0pHpG4xO7I/AAAAAAAAAzQ/aSwbz2sNatsmqUKMtn9uQJHyssPsIFpJQCLcB/s400/Screen%2BShot%2B2016-05-29%2Bat%2B11.33.39%2BAM.png)
