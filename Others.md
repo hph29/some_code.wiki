@@ -26,3 +26,12 @@ POST is also used when none of the other verbs quite fit, as the HTTP spec defin
 If your team is getting hung up on POST, remember that the entire WWW was built on GET and POST ;)
 
 So while there is similarity between REST and CRUD, the mistake I see most teams make is to make an equivalence between the two. A team really needs to be careful when defining a REST API not to get too hung up on the CRUD mnemonic, because REST as a practice really has a lot of additional complexity that doesn't map cleanly to CRUD.
+
+### End-to-end Principle
+The **end-to-end principle** is a design framework in [computer networking](https://en.wikipedia.org/wiki/Computer_network "Computer network"). In [networks designed](https://en.wikipedia.org/wiki/Network_planning_and_design "Network planning and design") according to this principle, application-specific features reside in the communicating [end nodes](https://en.wikipedia.org/wiki/End_node "End node") of the network, rather than in intermediary nodes, such as [gateways](https://en.wikipedia.org/wiki/Gateway_(telecommunications) "Gateway (telecommunications)") and [routers](https://en.wikipedia.org/wiki/Router_(computing) "Router (computing)"), that exist to establish the network.
+
+### Idempotence
+In  [computer science](https://en.wikipedia.org/wiki/Computer_science "Computer science"), the term  _idempotence_  may have a different meaning depending on the context in which it is applied:
+
+    -   in  [imperative programming](https://en.wikipedia.org/wiki/Imperative_programming "Imperative programming"), a  [subroutine](https://en.wikipedia.org/wiki/Subroutine "Subroutine")  with  [side effects](https://en.wikipedia.org/wiki/Side_effect_(computer_science) "Side effect (computer science)")  is idempotent if the system state remains the same after one or several calls, in other words if the function from the system state space to itself associated to the subroutine is idempotent in the mathematical sense given in the  [definition](https://en.wikipedia.org/wiki/Idempotence#Definition);
+    -   in  [functional programming](https://en.wikipedia.org/wiki/Functional_programming "Functional programming"), a  [pure function](https://en.wikipedia.org/wiki/Pure_function "Pure function")  is idempotent if it is idempotent in the mathematical sense given in the  [definition](https://en.wikipedia.org/wiki/Idempotence#Definition).
