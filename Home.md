@@ -1,1 +1,1 @@
-Welcome to the Interview-Preparation wiki!
+Welcome to wiki!
