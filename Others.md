@@ -76,6 +76,9 @@ Symmetric ciphers: Faster than asymmetric ciphers, but requires a single key tha
 
 Asymmetric ciphers: Slower, but solves the key distribution problem by using two keys, one of which is perfectly fine to share.
 
+### RAID
+RAID(Redundant Array of Independent Disks, originally Redundant Array of Inexpensive Disks) is a data storage virtualization technology that combines multiple physical disk drive components into one or more logical units for the purposes of data redundancy, performance improvement, or both.
+
 ### End-to-end Principle
 The **end-to-end principle** is a design framework in [computer networking](https://en.wikipedia.org/wiki/Computer_network "Computer network"). In [networks designed](https://en.wikipedia.org/wiki/Network_planning_and_design "Network planning and design") according to this principle, application-specific features reside in the communicating [end nodes](https://en.wikipedia.org/wiki/End_node "End node") of the network, rather than in intermediary nodes, such as [gateways](https://en.wikipedia.org/wiki/Gateway_(telecommunications) "Gateway (telecommunications)") and [routers](https://en.wikipedia.org/wiki/Router_(computing) "Router (computing)"), that exist to establish the network.
 
