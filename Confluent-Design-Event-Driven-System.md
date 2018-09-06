@@ -10,7 +10,7 @@
     - Kafka, however, is a streaming platform, and as such puts emphasis on high throughput events and stream processing.
     - A Kafka cluster is a distributed system at heart, providing high availability, storage, and linear scale-out.
     - Streaming encourages services to retain control, particularly of their data, rather than providing orchestration from a single, cen‐ tral team or platform
-4. The core mantra of event-driven services: Centralize an immutable stream of facts. Decentralize the freedom to act, adapt, and change.
+4. The core mantra of event-driven services: _Centralize an immutable stream of facts. Decentralize the freedom to act, adapt, and change_.
 5. Kafka vs. Database: Kafka is designed to move data, operating on that data as it does so. It’s about real-time processing first, long-term storage second.
 6. What is Kafka: Kafka is a streaming platform. At its core sits a cluster of Kafka brokers
     - You can interact with the cluster through a wide range of client APIs in Go, Scala, Python, REST, and more.
