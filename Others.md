@@ -109,4 +109,4 @@ How SSL / SSL Certificate works?
 
 4. Server decrypts the symmetric session key using its private key and sends back an acknowledgement encrypted with the session key to start the encrypted session.
 
-5. Server and Browser now encrypt all transmitted data with the session key
+5. Server and Browser now encrypt all transmitted data with the session key.
