@@ -91,3 +91,22 @@ In  [computer science](https://en.wikipedia.org/wiki/Computer_science "Computer 
 Request–response is a message exchange pattern in which a requestor sends a request message to a replier system which receives and processes the request, ultimately returning a message in response. This is a simple, but powerful messaging pattern which allows two applications to have a two-way conversation with one another over a channel. This pattern is especially common in client–server architectures.
 
 For simplicity, this pattern is typically implemented in a purely synchronous fashion, as in web service calls over HTTP, which holds a connection open and waits until the response is delivered or the timeout period expires. However, request–response may also be implemented asynchronously, with a response being returned at some unknown later time.
+
+### SSL(socket secure layer) vs. TLS(transport layer security) vs. https(hypertext transfer protocal secure)
+
+TLS is the new name for SSL. Namely, SSL protocol got to version 3.0; TLS 1.0 is "SSL 3.1". TLS versions currently defined include TLS 1.1 and 1.2. Each new version adds a few features and modifies some internal details. We sometimes say "SSL/TLS".
+
+HTTPS is HTTP-within-SSL/TLS. SSL (TLS) establishes a secured, bidirectional tunnel for arbitrary binary data between two hosts. HTTP is a protocol for sending requests and receiving answers, each request and answer consisting of detailed headers and (possibly) some content. HTTP is meant to run over a bidirectional tunnel for arbitrary binary data; when that tunnel is an SSL/TLS connection, then the whole is called "HTTPS".
+
+How SSL / SSL Certificate works?
+![](https://www.entrustdatacard.com/-/media/images/products/ssl-images/1258x489_how-ssl-certificates-work.jpg?la=en&hash=1BA3D13F11CE1099A9748089AE27D6673A5AC3F5)
+
+1. Browser connects to a web server (website) secured with SSL (https). Browser requests that the server identify itself.
+
+2. Server sends a copy of its SSL Certificate, including the server’s public key.
+
+3. Browser checks the certificate root against a list of trusted CAs and that the certificate is unexpired, unrevoked, and that its common name is valid for the website that it is connecting to. If the browser trusts the certificate, it creates, encrypts, and sends back a symmetric session key using the server’s public key.
+
+4. Server decrypts the symmetric session key using its private key and sends back an acknowledgement encrypted with the session key to start the encrypted session.
+
+5. Server and Browser now encrypt all transmitted data with the session key
