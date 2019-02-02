@@ -32,4 +32,7 @@
 - [Mastering Play Framework for Scala](https://github.com/hph29/wiki/wiki/%5BEbook%5D-Mastering-Play-Framework-for-Scala)
 - [Microservices Architecture](https://github.com/hph29/wiki/wiki/%5BEbook%5D-Microservices-Architecture)
 
-##
+## Guide
+
+- [Nifi Cluster Setup](https://github.com/hph29/wiki/wiki/%5BGuide%5D-Nifi-Cluster-Setup)
+- [Zookeeper Cluster Setup](https://github.com/hph29/wiki/wiki/%5BGuide%5D-Zookeeper-Setup)
