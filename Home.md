@@ -18,10 +18,10 @@
 
 ## UIUC
 
-- [Database System](https://github.com/hph29/wiki/wiki/CS411-Database-System)
-- [Cloud Computing Applications](https://github.com/hph29/wiki/wiki/CS498-Cloud-Computing-Applications)
-- [Data Visualization](https://github.com/hph29/wiki/wiki/CS498-Data-Visualization)
-- [Data Curation](https://github.com/hph29/wiki/wiki/CS598-Data-Curation)
+- [Database System](https://github.com/hph29/wiki/wiki/%5BUIUC%5D-CS411-Database-System)
+- [Cloud Computing Applications](https://github.com/hph29/wiki/wiki/%5BUIUC%5D-CS498-Cloud-Computing-Applications)
+- [Data Visualization](https://github.com/hph29/wiki/wiki/%5BUIUC%5D-CS498-Data-Visualization)
+- [Data Curation](https://github.com/hph29/wiki/wiki/%5BUIUC%5D-CS598-Data-Curation)
 
 ## Ebook
 
@@ -31,3 +31,5 @@
 - [Designing Data Intensive Applications](https://github.com/hph29/wiki/wiki/Designing-Data-Intensive-Applications)
 - [Mastering Play Framework for Scala](https://github.com/hph29/wiki/wiki/Mastering-Play-Framework-for-Scala)
 - [Microservices Architecture](https://github.com/hph29/wiki/wiki/Microservices-Architecture)
+
+##
