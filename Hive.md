@@ -94,9 +94,93 @@ OVERWRITE INTO TABLE Housing;
 # SERDE is short for serialization and de-serialization 
 ALTER Table Campus_Housing
 SET SERDEPROPERTIES ('field.delim'=',');
+
+# We can insert data into two different tables from one source table in one command
+CREATE TABLE product_data (Product VARCHAR(30));
+CREATE TABLE stores_product_data(Product VARCHAR(30));
+FROM Sales_Data
+INSERT OVERWRITE TABLE stores_product_data
+SELECT Storelocation, Product
+INSERT OVERWRITE TABLE product_data
+SELECT DISTINCT Product;
 ```
 When we load data from a file, Hive simply copies that file to the warehouse directory. 
 If no `OVERWRITE`, this appends the content of the file to the table.
+
+### Alter Table
+```sql
+# Rename
+ALTER TABLE Revenue_per_day RENAME TO Revenue_table;
+# Add column
+ALTER TABLE Revenue_per_day ADD COLUMNS (new_date DATE);
+
+# Delete column
+ALTER TABLE Revenue
+REPLACE COLUMNS(new_date DATE);
+
+# Delete tables
+DROP TABLE a;
+
+# Delete data in tables
+TRUNCATE TABLE a;
+
+# Deleting and updating a single row in a table
+HIVE does not provide a way to perform those 2 operation
+```
+
+Information stored in the hive metastore (hive.metastore.warehouse.dir): database ids, table ids, index ids, index creation time, and table creation time.
+
+### HIVE Functions
+  - Standard Functions
+    - Takes a row/ columns in a row as arguments
+```sql
+SELECT CONCAT(FIRST_NAME, " ", LAST_NAME) FROM EMPLOYEES;
+```
+  - Aggregated Functions
+    - SUM(), COUNT(), AVG() ETC.
+```sql
+SELECT NAME, AVG(SCORE) 
+FROM GRADES 
+GROUP BY NAME;
+```
+
+  - Table Generated Functions
+```sql
+SELECT EXPLODE(ARRAY(1,2,3));
+```
+
+CASE...WHEN: Computing a column based on conditions
+```sql
+FROM EMPLOYEE 
+SELECT NAME,
+CASE WHEN YEAR < 2 THEN 0,
+CASE WHEN YEAR > 3 THEN 1,
+END AS DAY
+
+SELECT CAST("25" AS INT);
+```
+
+### Sub-Queries
+```sql
+### UNION ALL keep duplicates
+SELECT APTNUMBER, NAME 
+FORM PETOWNERS
+UINON
+SELECT FLATNUMBER AS APTNUMBER, NAME 
+FROM APTOWNERS
+ORDER BY APTNUMBER;
+
+SELECT NAMES.SYMBOL
+FROM NAMES
+WHERE NAMES.SYMBOL IN
+(SELECT SYMBOL FROM SYMBOL_LIST);
+
+# When uses "EXISTS", the inner query must be correlated with the outer query 
+SELECT NAMES.SYMBOL FROM NAMES
+WHERE EXISTS (SELECT TOTAL_REVENUE FROM REVENUE NAMES.NAME = REVENUE.NAME);
+```
+
+
 
 1. **Partitioning** and **Bucketing** of tables are done to improve the query performance. Partitioning helps execute queries faster, only if the partitioning scheme has some common range filtering i.e. either by timestamp ranges, by location, etc. Bucketing does not work by default.
 Partitioning helps eliminate data when used in WHERE clause. Bucketing helps organize data inside the partition into multiple files so that the same set of data will always be written in the same bucket. Bucketing helps in joining various columns.
