@@ -51,10 +51,55 @@ HiveQL vs. SQL:
     - MAP
       - `DICTIONARY MAP<STRING, ARRAY<VARCHAR(1000)>>`
     - STRUCT
+      - `COLUMN_A STRUCT<a:STRING, b:INT, c:BOOLEAN>`
     - UNION
+      - `COLUMN_B UNIONTYPE<STRING, INT, BOOLEAN>`
 
-1. **Partitioning** and **Bucketing** of tables is done to improve the query performance. Partitioning helps execute queries faster, only if the partitioning scheme has some common range filtering i.e. either by timestamp ranges, by location, etc. Bucketing does not work by default.
-Partitioning helps eliminate data when used in WHERE clause. Bucketing helps organize data inside the partition into multiple files so that same set of data will always be written in the same bucket. Bucketing helps in joining various columns.
+### Create Tables
+There are two types of tables (both types of table keep metadata in the metastore):
+  - Managed Tables: Hive data is managed by hive and is stored in its warehouse directory
+  - External Tables: Hive data exists outside the warehouse directory
+    - The `EXTERNAL` keyword is used to create these external tables;
+    - Used when you want the underlying data to be shared between multiple programs (HBase, Pig).
+  - Temporary Table: temporary tables are those tables which get deleted at the end of the hive session.
+    - Multiple Hive users can create multiple hive temporary tables with the same name because each table resides in a separate session
+    - Temporary tables don't support partitioned columns and indexes.
+    - If both a permanent table and temporary table are the same name, the user can't access the permanent table without dropping the temporary table.
+
+```sql
+CREATE TABLE IF NOT EXISTS Students like Teachers;
+CREATE TABLE IF NOT EXISTS Teachers (ID INT, FirstName VARCHAR(30), EMAIL VARCHAR(30));
+
+CREATE EXTERNAL TABLE external_table
+ID INT,
+Name VARCHAR(50)
+AptName INT
+location 'hdfs://user/campus_housing';
+
+CREATE TEMPORARY TABLE IF NOT EXISTS Teachers (ID INT, FirstName VARCHAR(30), EMAIL VARCHAR(30));
+```
+
+### Insert Into Table
+
+```sql
+INSERT INTO TABLE Students 
+(id, gender, name)
+VALUES
+(2, 'F', 'Annie')
+
+LOAD DATA LOCAL INPATH `/USER/HOUSING.TXT`
+OVERWRITE INTO TABLE Housing;
+
+# This tells hive that the files for this table are comma-separated.
+# SERDE is short for serialization and de-serialization 
+ALTER Table Campus_Housing
+SET SERDEPROPERTIES ('field.delim'=',');
+```
+When we load data from a file, Hive simply copies that file to the warehouse directory. 
+If no `OVERWRITE`, this appends the content of the file to the table.
+
+1. **Partitioning** and **Bucketing** of tables are done to improve the query performance. Partitioning helps execute queries faster, only if the partitioning scheme has some common range filtering i.e. either by timestamp ranges, by location, etc. Bucketing does not work by default.
+Partitioning helps eliminate data when used in WHERE clause. Bucketing helps organize data inside the partition into multiple files so that the same set of data will always be written in the same bucket. Bucketing helps in joining various columns.
 In the partitioning technique, a partition is created for every unique value of the column and there could be a situation where several tiny partitions may have to be created. However, with bucketing, one can limit it to a specific number and the data can then be decomposed in those buckets.
 Basically, a bucket is a file in Hive whereas partition is a directory.
 
@@ -66,9 +111,9 @@ Basically, a bucket is a file in Hive whereas partition is a directory.
         
     - External table files are accessible to anyone who has access to HDFS file structure and therefore security needs to be managed at the HDFS file/folder level.
     
-    - Meta data is maintained on master node, and deleting an external table from HIVE only deletes the metadata not the data/file.
+    - Metadata is maintained on the master node, and deleting an external table from HIVE only deletes the metadata not the data/file.
     
 3. **Internal** table:
-    - Stored in a directory based on settings in hive.metastore.warehouse.dir, by default internal tables are stored in the following directory “/user/hive/warehouse” you can change it by updating the location in the config file .
+    - Stored in a directory based on settings in hive.metastore.warehouse.dir, by default internal tables are stored in the following directory “/user/hive/warehouse” you can change it by updating the location in the config file.
     - Deleting the table deletes the metadata and data from master-node and HDFS respectively.
     - Internal table file security is controlled solely via HIVE. Security needs to be managed within HIVE, probably at the schema level (depends on the organization).
