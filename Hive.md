@@ -1,5 +1,3 @@
-## Hive
-
 ### HIVE vs. RDBMS
 
 Hive is geared towards analytical processing
@@ -180,7 +178,13 @@ SELECT NAMES.SYMBOL FROM NAMES
 WHERE EXISTS (SELECT TOTAL_REVENUE FROM REVENUE NAMES.NAME = REVENUE.NAME);
 ```
 
-
+### Views
+When a view is created, it just saves the query in hive's metastore, the query is not executed at the time of view creation.
+Metadata of views can be altered using ALTER VIEW
+Views can come in handy for:
+  - Reduce query complexity
+  - Restricting access to data
+  - Constructing different logical tables using 1 physical table.
 
 1. **Partitioning** and **Bucketing** of tables are done to improve the query performance. Partitioning helps execute queries faster, only if the partitioning scheme has some common range filtering i.e. either by timestamp ranges, by location, etc. Bucketing does not work by default.
 Partitioning helps eliminate data when used in WHERE clause. Bucketing helps organize data inside the partition into multiple files so that the same set of data will always be written in the same bucket. Bucketing helps in joining various columns.
